@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从淘宝和天猫分享文案中提取商品 ID，在浏览器本地生成干净链接。">
+<title>拆链 · 淘宝商品链接解析器</title><link rel="stylesheet" href="./style.css"></head><body>
+<header><div class="bar"><div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 14l-1 1a3 3 0 104 4l4-4a3 3 0 000-4m1-1l1-1a3 3 0 10-4-4L9 9a3 3 0 000 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 8L3 5m15 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> 拆链 <small>LINK LAB</small></div><span class="tag">浏览器本地处理</span></div></header>
+<main><section class="intro"><p class="eyebrow">链接工具 / 淘宝与天猫</p><h1>商品链接解析器</h1><p>粘贴分享文案，提取商品 ID，去掉多余的分享和追踪参数。</p></section>
+<div class="grid">
+<section class="panel"><div class="head"><h2>输入分享内容</h2><div class="tools"><button type="button" id="sample" class="small">试个示例</button><button type="button" id="reset" class="small">清空</button></div></div>
+<form id="form"><label class="sr" for="input">淘宝或天猫分享内容</label><textarea id="input" maxlength="16000" spellcheck="false" placeholder="在这里粘贴商品链接或分享文案…"></textarea>
+<div class="foot"><span id="count">0 / 16000</span><button type="submit" class="primary">解析链接</button></div></form>
+</section>
+<section class="panel output" aria-labelledby="title"><div class="head"><h2 id="title">解析结果</h2><span id="total" class="tag" hidden></span></div>
+<div id="results"><div class="empty"><span aria-hidden="true">◎</span><p>还没有解析结果</p><small>粘贴一条链接，或使用内置示例。</small></div></div><div class="sr" id="live" role="status" aria-live="polite"></div></section>
+</div>
+<section class="info"><article><h3>商品长链</h3><p>支持常见淘宝、天猫和天猫国际商品页。可复制商品 ID，也可复制去掉附加参数的链接。</p></article><article><h3>分享短链</h3><p>识别 e.tb.cn 与 m.tb.cn。短链需先打开，再复制跳转后的商品链接来解析。</p></article><article><h3>隐私与限制</h3><p>文本只在浏览器中处理，不上传、不保存。不抓取商品价格、库存，也不解析纯淘口令。</p></article></section>
+</main><footer>拆链 LINK LAB <span>非淘宝或天猫官方工具</span></footer><script type="module" src="./app.mjs"></script></body></html>

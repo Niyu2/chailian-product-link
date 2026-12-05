@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {parseShare} from './parser.mjs';
+test('提取分享文案 URL 并丢弃追踪参数',()=>assert.deepEqual(parseShare('左： https://item.taobao.com/item.htm?id=123456789012&amp;spm=abc。'),[{kind:'item',platform:'淘宝',id:'123456789012',url:'https://item.taobao.com/item.htm?id=123456789012'}]));
+test('移动淘宝、无协议写法和去重',()=>assert.equal(parseShare('h5.m.taobao.com/awp/core/detail.htm?id=12345 item.taobao.com/item.htm?id=12345').length,1));
+test('天猫及天猫国际',()=>assert.deepEqual(parseShare('https://detail.tmall.com/item.htm?id=12345\nhttps://detail.tmall.hk/hk/item.htm?id=98765').map(x=>x.platform),['天猫','天猫国际']));
+test('短链不假造商品 ID',()=>assert.deepEqual(parseShare('https://e.tb.cn/h.Sample， https://m.tb.cn/h.Sample').map(x=>[x.kind,x.id]),[['short',undefined],['short',undefined]]));
+test('重复 ID 参数及无效 ID 标记为异常',()=>assert.deepEqual(parseShare('https://item.taobao.com/item.htm?id=abc https://item.taobao.com/item.htm?id=12345&id=67890').map(x=>x.kind),['invalid','invalid']));
+test('拒绝假域名、凭据和不受支持路径',()=>assert.deepEqual(parseShare('https://item.taobao.com.fake.test/item.htm?id=12345 https://user@item.taobao.com/item.htm?id=12345 https://item.taobao.com/shop?id=12345'),[]));
+test('不猜测纯淘口令',()=>assert.deepEqual(parseShare('复制￥abcd￥打开淘宝。'),[]));
